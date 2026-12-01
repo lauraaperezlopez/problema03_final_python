@@ -1,0 +1,42 @@
+
+# Primero vamos a crear la matriz del inventario
+# [Codigo, Nombre, Stock actual, Stock minimo]
+
+inventario = [
+    [101, "Teclado", 5, 10],
+    [102, "Mouse", 15, 10],
+    [103, "Monitor", 3, 8],
+    [104, "Impresora", 6, 6],
+    [105, "Audifonos", 2, 5]
+]
+#Ahora creamos la funcion que recibe los datos que necesitamos 
+# que es el stock actual y el stock minimo
+def calcular_pedido(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        cantidad = 0
+        return cantidad
+
+#Ahora recorremos la matriz y mostramos los resultados de la funcion 
+# calcular_pedido para cada articulo 
+print("Reporte de inventario: ")
+print("--------------------------------")
+
+for articulo in inventario:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+    print("Articulo:", nombre)
+    print("Codigo:", codigo)
+    print("Cantidad a pedir:", cantidad)
+    print("--------------------------------")
+    
+print("Proceso cerrado")
+
